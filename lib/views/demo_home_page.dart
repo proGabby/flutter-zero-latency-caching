@@ -16,7 +16,33 @@ class _DemoHomePageState extends ConsumerState<DemoHomePage> {
 
   // Option A: Direct load without caching (local simulated implementation)
   Future<void> _runOptionADirectLoad() async {
-    // Will be implemented in the next step
+    setState(() {
+      _isGeneratingLocal = true;
+      _localStatus = 'AI Model generating custom asset (Stable Diffusion)...';
+    });
+
+    await Future.delayed(const Duration(seconds: 3));
+
+    setState(() {
+      _isGeneratingLocal = false;
+      _localStatus = 'AI Generation complete! Loading image...';
+    });
+
+    if (!mounted) return;
+
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (BuildContext context) {
+        return const BannerDialog(
+          title: 'Option A: Direct Render (Visual Pop-In)',
+          description:
+              'Notice the spinner/blank box inside the modal as the image downloads over the network.',
+          imageUrl:
+              'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80',
+        );
+      },
+    );
   }
 
   @override
